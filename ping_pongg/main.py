@@ -5,6 +5,10 @@ win_height = 500
 window = display.set_mode(
     (win_width, win_height)
 )
+background = transform.scale(
+    image.load('back.jpg'),
+    (win_width, win_height)
+)
 FPS = 60
 game = True
 class GameSprite(sprite.Sprite):
@@ -31,15 +35,31 @@ class Player2(GameSprite):
             self.rect.y -= self.speed
         if keys[K_DOWN] and self.rect.y < win_width - 80:
             self.rect.y += self.speed
-sprite1 = Player1('r.png', 300, 400, 10)
-sprite2 = Player2('r2.png', 200, 500, 10)
+finish = False
+sprite1 = Player1('r.png', 100, 400, 10)
+sprite2 = Player2('r2.png', 500, 400, 10)
+sprite3 = GameSprite('ball2.jpg', 300, 300, 0)
+speed_x = 3
+speed_y = 3
 while game:
-    sprite1.update()
-    sprite1.reset()
-    sprite2.update()
-    sprite2.reset()
     for e in event.get():
         if e.type == QUIT:
             game = False
-    display.update()
-    clock.tick(FPS)
+
+    if finish != True:
+        sprite3.rect.x += speed_x
+        sprite3.rect.y += speed_y
+        if sprite3.rect.y > win_height-50 or sprite3.rect.y < 0:
+            speed_y *= -1
+        if sprite.collide_rect(sprite1, sprite3) or sprite.collide_rect(sprite2, sprite3):
+            speed_x *= -1
+        if sprite3.rect.x > win_width-50 or sprite3.rect.x < 0:
+            finish = True
+        window.blit(background, (0, 0))
+        sprite1.update()
+        sprite1.reset()
+        sprite2.update()
+        sprite2.reset()
+        sprite3.reset()
+        display.update()
+        clock.tick(FPS)
