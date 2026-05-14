@@ -38,7 +38,7 @@ class Player2(GameSprite):
 finish = False
 sprite1 = Player1('r.png', 100, 400, 10)
 sprite2 = Player2('r2.png', 500, 400, 10)
-sprite3 = GameSprite('ball2.jpg', 300, 300, 0)
+sprite3 = GameSprite('ball12.png', 300, 300, 0)
 speed_x = 3
 speed_y = 3
 while game:
